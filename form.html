@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Product Review Form</title>
+    <meta name="description"
+        content="Share your experience with a product by rating it, choosing the features you found useful, and writing a short review.">
+    <meta name="author" content="Enoch Sagoe">
+    <link rel="stylesheet" href="styles/form.css">
+    <script src="scripts/form.js" defer></script>
+</head>
+
+<body>
+    <header>
+        <p class="brand">Product Reviews</p>
+    </header>
+
+    <main>
+        <h1>Product Review</h1>
+        <p class="note">Fields marked with <span class="required" aria-hidden="true">*</span> are required.</p>
+
+        <form action="review.html" method="get">
+            <div class="field">
+                <label for="product">Product Name <span class="required" aria-hidden="true">*</span></label>
+                <select id="product" name="product" required>
+                    <option value="" disabled selected>Select a Product ...</option>
+                </select>
+            </div>
+
+            <fieldset>
+                <legend>Overall Rating <span class="required" aria-hidden="true">*</span></legend>
+                <div class="rating">
+                    <label for="rating1"><input type="radio" id="rating1" name="rating" value="1" required> 1 ☆</label>
+                    <label for="rating2"><input type="radio" id="rating2" name="rating" value="2" required> 2 ☆</label>
+                    <label for="rating3"><input type="radio" id="rating3" name="rating" value="3" required> 3 ☆</label>
+                    <label for="rating4"><input type="radio" id="rating4" name="rating" value="4" required> 4 ☆</label>
+                    <label for="rating5"><input type="radio" id="rating5" name="rating" value="5" required> 5 ☆</label>
+                </div>
+            </fieldset>
+
+            <div class="field">
+                <label for="installdate">Date of Installation <span class="required" aria-hidden="true">*</span></label>
+                <input type="date" id="installdate" name="installdate" required>
+            </div>
+
+            <fieldset>
+                <legend>Useful Features</legend>
+                <div class="checks">
+                    <label for="feature-easy"><input type="checkbox" id="feature-easy" name="features" value="easy-to-use"> Easy to use</label>
+                    <label for="feature-durable"><input type="checkbox" id="feature-durable" name="features" value="durable"> Durable</label>
+                    <label for="feature-design"><input type="checkbox" id="feature-design" name="features" value="design"> Design</label>
+                    <label for="feature-value"><input type="checkbox" id="feature-value" name="features" value="value"> Good value</label>
+                </div>
+            </fieldset>
+
+            <div class="field">
+                <label for="writtenreview">Written Review</label>
+                <textarea id="writtenreview" name="writtenreview" rows="5"></textarea>
+            </div>
+
+            <div class="field">
+                <label for="username">Your Name</label>
+                <input type="text" id="username" name="username" autocomplete="name">
+            </div>
+
+            <input type="submit" value="Submit Review">
+        </form>
+    </main>
+
+    <footer>
+        <p>© <span id="currentyear"></span> Enoch Sagoe</p>
+        <p id="lastModified"></p>
+    </footer>
+</body>
+
+</html>
