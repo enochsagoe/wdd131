@@ -1,0 +1,165 @@
+:root {
+    --navy: #1d3557;
+    --green: #0b6e4f;
+    --light: #f4f6f8;
+    --text: #1c2b2b;
+    --required: #9b1c1c;
+    --border: #5b6b73;
+    --heading-font: Georgia, "Times New Roman", serif;
+    --body-font: Arial, Helvetica, sans-serif;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: var(--body-font);
+    background-color: var(--light);
+    color: var(--text);
+    line-height: 1.5;
+}
+
+header,
+footer {
+    padding: 12px 16px;
+    background-color: var(--navy);
+    color: #fff;
+    text-align: center;
+}
+
+.brand {
+    font-family: var(--heading-font);
+    font-size: 1.3rem;
+}
+
+main {
+    max-width: 640px;
+    margin: 0 auto;
+    padding: 16px;
+}
+
+h1 {
+    margin: 16px 0 8px;
+    font-family: var(--heading-font);
+    color: var(--navy);
+}
+
+.note {
+    margin-bottom: 16px;
+}
+
+.required {
+    color: var(--required);
+    font-weight: bold;
+}
+
+form {
+    padding: 16px;
+    background-color: #fff;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+}
+
+.field,
+fieldset {
+    margin-bottom: 20px;
+}
+
+label,
+legend {
+    font-weight: bold;
+}
+
+.field label {
+    display: block;
+    margin-bottom: 6px;
+}
+
+select,
+input[type="date"],
+input[type="text"],
+textarea {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    background-color: #fff;
+    color: var(--text);
+    font: inherit;
+}
+
+fieldset {
+    padding: 12px;
+    border: 1px solid var(--border);
+    border-radius: 4px;
+}
+
+legend {
+    padding: 0 6px;
+}
+
+.rating,
+.checks {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.rating label,
+.checks label {
+    padding: 8px 12px;
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    font-weight: normal;
+}
+
+input[type="submit"] {
+    width: 100%;
+    padding: 12px;
+    border: 0;
+    border-radius: 4px;
+    background-color: var(--green);
+    color: #fff;
+    font: inherit;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+input[type="submit"]:hover,
+input[type="submit"]:focus {
+    background-color: var(--navy);
+}
+
+:focus-visible {
+    outline: 3px solid var(--navy);
+    outline-offset: 2px;
+}
+
+a {
+    color: var(--navy);
+}
+
+.confirm {
+    margin-bottom: 16px;
+    padding: 16px;
+    background-color: #fff;
+    border-left: 6px solid var(--green);
+}
+
+footer p {
+    margin: 2px 0;
+}
+
+@media (min-width: 700px) {
+    form {
+        padding: 24px;
+    }
+
+    input[type="submit"] {
+        width: auto;
+        padding: 12px 32px;
+    }
+}
