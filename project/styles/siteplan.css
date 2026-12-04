@@ -1,12 +1,16 @@
+
 /* ===== Design System & Variables ===== */
 :root {
-    --teal: #0f3d3e;
-    --green: #1b7a43;
-    --yellow: #ffd54a;
-    --light: #f2f7f4;
-    --text: #1c2b2b;
-    --muted: #5a6b6b;
+    /* Exact colors from your Site Plan Color Schema */
+    --teal: #0f3d3e;     /* Header and footer backgrounds, headings */
+    --green: #1b7a43;    /* Buttons, links, and card borders */
+    --yellow: #ffd54a;   /* Highlights and badges, always with dark text */
+    --light: #f2f7f4;    /* Page background */
+    --text: #1c2b2b;     /* Body text */
+    
+    /* Additional UI colors */
     --white: #ffffff;
+    --muted: #5a6b6b;
     
     --heading-font: "Poppins", Arial, sans-serif;
     --body-font: "DM Sans", Arial, sans-serif;
@@ -27,7 +31,7 @@
 body {
     font-family: var(--body-font);
     background-color: var(--light);
-    color: var(--text);
+    color: var(--text); /* Using Dark Slate for body text */
     line-height: 1.6;
     -webkit-font-smoothing: antialiased;
 }
@@ -38,7 +42,7 @@ body {
     top: -40px;
     left: 0;
     background: var(--yellow);
-    color: var(--teal);
+    color: var(--text); /* Dark text on yellow */
     padding: 8px;
     z-index: 100;
     font-weight: bold;
@@ -55,7 +59,7 @@ body {
     align-items: center;
     justify-content: space-between;
     padding: 16px 24px;
-    background-color: var(--white);
+    background-color: var(--teal); /* Deep Teal header */
     box-shadow: var(--shadow-sm);
     position: sticky;
     top: 0;
@@ -67,7 +71,7 @@ body {
     align-items: center;
     gap: 12px;
     text-decoration: none;
-    color: var(--teal);
+    color: var(--white); /* White text on teal header */
     font-family: var(--heading-font);
     font-size: 1.4rem;
 }
@@ -77,7 +81,7 @@ body {
     height: 56px;
     border-radius: 50%;
     object-fit: cover;
-    box-shadow: 0 0 10px rgba(27, 122, 67, 0.4);
+    box-shadow: 0 0 10px rgba(255, 213, 74, 0.4); /* Yellow glow */
     border: 2px solid var(--white);
 }
 
@@ -89,7 +93,7 @@ body {
 }
 
 .nav-list a {
-    color: var(--teal);
+    color: var(--white); /* White nav links */
     text-decoration: none;
     padding: 8px 16px;
     border-radius: 20px;
@@ -100,14 +104,14 @@ body {
 
 .nav-list a:hover,
 .nav-list a:focus {
-    background-color: var(--light);
+    background-color: rgba(255, 255, 255, 0.1);
     outline: 3px solid var(--yellow);
     outline-offset: 2px;
 }
 
 .nav-list a.active {
-    background-color: var(--teal);
-    color: var(--white);
+    background-color: var(--yellow); /* Yellow active state */
+    color: var(--text); /* Dark text inside yellow */
 }
 
 /* ===== Layout & Typography ===== */
@@ -119,7 +123,7 @@ main {
 
 h1, h2, h3 {
     font-family: var(--heading-font);
-    color: var(--teal);
+    color: var(--teal); /* Deep Teal headings */
     line-height: 1.2;
 }
 
@@ -135,7 +139,7 @@ p { margin-bottom: 16px; font-size: 1.05rem; color: var(--muted); }
     font-size: 0.85rem;
     font-weight: 800;
     letter-spacing: 1.5px;
-    color: var(--green);
+    color: var(--green); /* Battery Green */
     text-transform: uppercase;
     margin-bottom: 12px;
     display: flex;
@@ -149,7 +153,7 @@ p { margin-bottom: 16px; font-size: 1.05rem; color: var(--muted); }
     align-items: center;
     justify-content: center;
     gap: 8px;
-    background-color: var(--green);
+    background-color: var(--green); /* Battery Green buttons */
     color: var(--white);
     padding: 14px 28px;
     border: none;
@@ -184,8 +188,8 @@ p { margin-bottom: 16px; font-size: 1.05rem; color: var(--muted); }
 }
 
 .btn-light {
-    background-color: var(--yellow);
-    color: var(--teal);
+    background-color: var(--yellow); /* Charge Yellow button */
+    color: var(--text); /* Dark slate text */
 }
 
 .btn-light:hover, .btn-light:focus {
@@ -209,7 +213,7 @@ p { margin-bottom: 16px; font-size: 1.05rem; color: var(--muted); }
 }
 
 .hero-copy h1 span {
-    color: var(--green);
+    color: var(--green); /* Green highlight in heading */
 }
 
 .hero-description {
@@ -311,7 +315,7 @@ p { margin-bottom: 16px; font-size: 1.05rem; color: var(--muted); }
     border-radius: var(--radius-md);
     padding: 32px;
     box-shadow: var(--shadow-sm);
-    border: 1px solid rgba(15, 61, 62, 0.05);
+    border-top: 4px solid var(--green); /* Green top border on cards */
     transition: transform 0.3s ease, box-shadow 0.3s ease;
 }
 
@@ -336,7 +340,7 @@ p { margin-bottom: 16px; font-size: 1.05rem; color: var(--muted); }
 
 /* ===== CTA Panel ===== */
 .cta-panel {
-    background: linear-gradient(135deg, var(--teal), #164a4b);
+    background: var(--teal); /* Solid Deep Teal CTA panel */
     border-radius: var(--radius-lg);
     padding: 48px;
     display: flex;
@@ -403,7 +407,7 @@ p { margin-bottom: 16px; font-size: 1.05rem; color: var(--muted); }
 
 .guidance-card {
     background-color: #f9fbe7;
-    border-left: 4px solid var(--yellow);
+    border-top: 4px solid var(--yellow); /* Yellow top border */
 }
 
 .steps-list {
@@ -462,7 +466,8 @@ input {
     font-family: var(--body-font);
     font-size: 1rem;
     transition: border-color 0.2s;
-    background-color: var(--light);
+    background-color: var(--white);
+    color: var(--text); /* Dark slate text in inputs */
 }
 
 input:focus {
@@ -566,8 +571,8 @@ th, td {
 }
 
 thead th {
-    background-color: var(--light);
-    color: var(--teal);
+    background-color: var(--teal);
+    color: var(--white); /* White text in table header */
 }
 
 .swatch {
@@ -583,6 +588,7 @@ thead th {
 .swatch-green { background-color: var(--green); }
 .swatch-yellow { background-color: var(--yellow); }
 .swatch-light { background-color: var(--light); border: 1px solid #ccc; }
+.swatch-text { background-color: var(--text); }
 
 /* ===== Wireframes (Site Plan) ===== */
 .wireframes {
@@ -612,9 +618,9 @@ figcaption {
 .site-footer {
     text-align: center;
     padding: 40px 24px;
-    border-top: 1px solid #dbe4e1;
-    background-color: var(--white);
-    color: var(--muted);
+    border-top: 1px solid var(--teal);
+    background-color: var(--teal); /* Deep Teal footer */
+    color: var(--white);
 }
 
 .site-footer p {
@@ -623,7 +629,7 @@ figcaption {
 }
 
 .site-footer a {
-    color: var(--green);
+    color: var(--yellow); /* Yellow links in footer */
     text-decoration: none;
     font-weight: 600;
 }
