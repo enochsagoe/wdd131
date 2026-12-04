@@ -164,6 +164,8 @@ p { margin-bottom: 16px; font-size: 1.05rem; color: var(--muted); }
     background-color: var(--teal);
     transform: translateY(-2px);
     box-shadow: var(--shadow-md);
+    outline: 3px solid var(--yellow);
+    outline-offset: 2px;
 }
 
 .btn-outline {
@@ -172,14 +174,17 @@ p { margin-bottom: 16px; font-size: 1.05rem; color: var(--muted); }
     border: 2px solid var(--teal);
 }
 
-.btn-outline:hover {
+.btn-outline:hover, .btn-outline:focus {
     background-color: var(--teal);
     color: var(--white);
+    outline: 3px solid var(--yellow);
+    outline-offset: 2px;
 }
 
-.btn-light {
-    background-color: var(--yellow);
-    color: var(--teal);
+.btn-light:hover, .btn-light:focus {
+    background-color: var(--white);
+    outline: 3px solid var(--teal);
+    outline-offset: 2px;
 }
 
 .btn-light:hover {
