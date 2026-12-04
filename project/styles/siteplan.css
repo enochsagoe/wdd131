@@ -101,6 +101,8 @@ body {
 .nav-list a:hover,
 .nav-list a:focus {
     background-color: var(--light);
+    outline: 3px solid var(--yellow);
+    outline-offset: 2px;
 }
 
 .nav-list a.active {
