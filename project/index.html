@@ -1,67 +1,237 @@
+
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Home | Charge Smart</title>
-    <meta name="description" content="Understand iPhone battery health and learn smart charging habits. Check your battery percentage and get personalized advice.">
+    <meta name="description" content="Understand iPhone battery health, build better charging habits, and get general guidance with Charge Smart.">
     <meta name="author" content="Enoch Sagoe">
+    <meta name="theme-color" content="#0f3d3e">
+
+    <title>Home | Charge Smart</title>
+
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@600&family=Roboto:wght@400;700&display=swap">
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Poppins:wght@600;700&display=swap" rel="stylesheet">
+
     <link rel="stylesheet" href="styles/siteplan.css">
+    <script src="scripts/main.js" defer></script>
 </head>
+
 <body>
-    <header>
-        <img src="images/site_plan_logo2.png" alt="Charge Smart logo" width="64" height="64">
-        <p class="site-name">Charge Smart</p>
+
+    <a class="skip-link" href="#main-content">
+        Skip to content
+    </a>
+
+    <header class="site-header">
+
+        <a class="brand" href="index.html" aria-label="Charge Smart home">
+
+            <img src="images/site_plan_logo2.png" alt="" width="56" height="56">
+
+            <span>Charge <strong>Smart</strong></span>
+
+        </a>
+
         <nav aria-label="Main navigation">
+
             <ul class="nav-list">
-                <li><a href="index.html" class="active" aria-current="page">Home</a></li>
-                <li><a href="tips.html">Battery Tips</a></li>
-                <li><a href="check.html">Battery Check</a></li>
-                <li><a href="reference.html">Reference</a></li>
+
+                <li>
+                    <a href="index.html" class="active" aria-current="page">
+                        Home
+                    </a>
+                </li>
+
+                <li>
+                    <a href="tips.html">Battery Tips</a>
+                </li>
+
+                <li>
+                    <a href="check.html">Battery Check</a>
+                </li>
+
+                <li>
+                    <a href="reference.html">References</a>
+                </li>
+
             </ul>
+
         </nav>
+
     </header>
 
-    <main>
-        <h1>Charge Smart</h1>
+
+    <main id="main-content">
+
         <section class="hero">
-            <img src="images/site_plan_logo2.png" alt="Charge Smart - Check, Learn, Maintain" class="hero-logo">
-            <h2>Your iPhone battery, explained simply</h2>
-            <p>Learn what battery health means, build better charging habits, and check your own battery all in one place.</p>
-            <br>
-            <a href="check.html" class="btn">Check my battery</a>
+
+            <div class="hero-copy">
+
+                <p class="eyebrow">
+                    <span class="eyebrow-dot"></span>
+                    SMARTER BATTERY HABITS START HERE
+                </p>
+
+                <h1>
+                    Take better care of your
+                    <span>iPhone battery.</span>
+                </h1>
+
+                <p class="hero-description">
+                    Understand battery health, learn simple habits
+                    that can help slow battery ageing, and make
+                    more informed decisions about your iPhone.
+                </p>
+
+                <div class="hero-actions">
+
+                    <a href="check.html" class="btn">
+                        Check my battery
+                        <span aria-hidden="true">→</span>
+                    </a>
+
+                    <a href="tips.html" class="btn btn-outline">
+                        Explore battery tips
+                    </a>
+
+                </div>
+
+                <div class="hero-note">
+
+                    <span class="note-icon" aria-hidden="true">✓</span>
+
+                    <span>
+                        Simple explanations. Practical guidance.
+                        No guesswork.
+                    </span>
+
+                </div>
+
+            </div>
+
+
+            <div class="hero-visual">
+
+                <img
+                    src="images/site_plan_logo2.png"
+                    alt="Charge Smart graphic showing an iPhone with a full battery, with battery tips and battery check themes"
+                >
+
+                <div class="visual-caption">
+                    <span class="status-pulse"></span>
+                    Learn • Check • Maintain
+                </div>
+
+            </div>
+
         </section>
 
-        <section>
-            <h2>What is battery health?</h2>
-            <p>Battery health on an iPhone is a percentage that reflects how much charge your battery can hold compared to when it was new. Over time, chemical ageing reduces this capacity. A lower percentage means your battery may need more frequent charging.</p>
-            <p>This site helps you understand that number, make informed decisions, and care for your battery without fear.</p>
+
+        <section class="intro-section">
+
+            <div class="section-heading">
+
+                <p class="eyebrow">KNOW YOUR BATTERY</p>
+
+                <h2>Battery health, made simple.</h2>
+
+                <p>
+                    Battery health describes how much capacity your
+                    iPhone battery can hold compared with when it
+                    was new. As the battery chemically ages, its
+                    capacity and ability to deliver peak performance
+                    can change.
+                </p>
+
+            </div>
+
+
+            <div class="info-grid">
+
+                <article class="info-card">
+
+                    <div class="card-icon" aria-hidden="true">⌁</div>
+
+                    <h3>Understand the number</h3>
+
+                    <p>
+                        Learn what the maximum capacity percentage
+                        means and why it changes over time.
+                    </p>
+
+                </article>
+
+
+                <article class="info-card">
+
+                    <div class="card-icon" aria-hidden="true">↗</div>
+
+                    <h3>Build better habits</h3>
+
+                    <p>
+                        Explore practical charging, settings,
+                        and temperature tips for everyday use.
+                    </p>
+
+                </article>
+
+
+                <article class="info-card">
+
+                    <div class="card-icon" aria-hidden="true">✓</div>
+
+                    <h3>Check your battery</h3>
+
+                    <p>
+                        Enter your battery health and phone age
+                        to receive general guidance.
+                    </p>
+
+                </article>
+
+            </div>
+
         </section>
 
-        <section class="cards">
-            <div class="card">
-                <h3>Battery Tips</h3>
-                <p>Simple charging habits and settings that can help your battery last longer and stay healthy.</p>
-                <br>
-                <a href="tips.html" class="btn">Read tips</a>
+
+        <section class="cta-panel">
+
+            <div>
+
+                <p class="eyebrow">A GOOD PLACE TO START</p>
+
+                <h2>
+                    Not sure what your battery percentage means?
+                </h2>
+
+                <p>
+                    Use the Battery Check tool for a simple
+                    explanation based on the details you provide.
+                </p>
+
             </div>
-            <div class="card">
-                <h3>Battery Check</h3>
-                <p>Enter your battery health percentage and phone age to get general, personalized advice.</p>
-                <br>
-                <a href="check.html" class="btn">Check now</a>
-            </div>
+
+            <a href="check.html" class="btn btn-light">
+                Check my battery
+                <span aria-hidden="true">→</span>
+            </a>
+
         </section>
+
     </main>
 
-    <footer>
+
+    <footer class="site-footer">
+
         <p>© 2026 👌 Enoch Sagoe 👌</p>
-        <p><a href="reference.html">References</a></p>
+            <a href="reference.html">References</a>
+        </p>
+
     </footer>
 
-    <script src="scripts/main.js"></script>
 </body>
 </html>
