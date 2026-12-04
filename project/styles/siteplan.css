@@ -43,6 +43,17 @@ footer {
     text-align: center;
 }
 
+/* ===== NEW LOGO STYLING ===== */
+header img {
+    width: 64px;
+    height: 64px;
+    border-radius: 50%; /* Makes it a perfect circle */
+    object-fit: cover; /* Focuses on the center of the image */
+    border: 3px solid #fff; /* White border to pop against the teal header */
+    box-shadow: 0 0 12px rgba(255, 213, 74, 0.8); /* Neon yellow glow */
+    background-color: #000; 
+}
+
 .site-name {
     font-family: var(--heading-font);
     font-size: 1.4rem;
@@ -165,6 +176,16 @@ ul {
 
 .hero h2 {
     border-bottom: none;
+}
+
+/* ===== NEW HERO LOGO STYLING ===== */
+.hero-logo {
+    max-width: 300px;
+    width: 100%;
+    height: auto;
+    border-radius: 12px;
+    margin-bottom: 16px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.2);
 }
 
 .cards {
