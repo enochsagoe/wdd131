@@ -1,6 +1,6 @@
 const STORAGE_KEY = 'chargeSmartHistory';
 
-// 1. OBJECT: Battery advice object
+// Object literal for battery guidance
 const batteryAdvice = {
     excellent: {
         threshold: 90,
@@ -20,7 +20,7 @@ const batteryAdvice = {
     }
 };
 
-// 2. FUNCTIONS & 3. CONDITIONAL BRANCHING
+// Function with conditional branching
 function getAdvice(health, age) {
     let key;
     if (health >= batteryAdvice.excellent.threshold) {
@@ -44,31 +44,42 @@ function getAdvice(health, age) {
     return advice;
 }
 
-// 4. TEMPLATE LITERALS EXCLUSIVELY FOR OUTPUT
+// Template literals used exclusively for output formatting
 function formatRecord(record) {
-    return `Health: ${record.health}% | Age: ${record.age} yrs → ${record.advice.substring(0, 50)}...`;
+    return `Health: ${record.health}% | Age: ${record.age} yrs → ${record.advice.substring(0, 55)}...`;
 }
 
-// 5. LOCALSTORAGE & ARRAYS
+// localStorage with try/catch for error handling
 function loadHistory() {
-    const stored = localStorage.getItem(STORAGE_KEY);
-    return stored ? JSON.parse(stored) : [];
+    try {
+        const stored = localStorage.getItem(STORAGE_KEY);
+        return stored ? JSON.parse(stored) : [];
+    } catch (error) {
+        console.error("Error loading history from localStorage:", error);
+        return [];
+    }
 }
 
 function saveHistory(historyArray) {
-    localStorage.setItem(STORAGE_KEY, JSON.stringify(historyArray));
+    try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(historyArray));
+    } catch (error) {
+        console.error("Error saving history to localStorage:", error);
+    }
 }
 
-// 6. DOM MANIPULATION & 7. ARRAY METHODS
+// DOM Manipulation & Array Methods
 function renderHistory(historyArray, container) {
-    container.innerHTML = ''; // Clear existing list
+    container.innerHTML = ''; 
     
     if (historyArray.length === 0) {
-        container.innerHTML = '<li>No recent checks.</li>';
+        const li = document.createElement('li');
+        li.className = 'empty-history';
+        li.textContent = 'No recent checks yet. Your results will appear here.';
+        container.appendChild(li);
         return;
     }
 
-    // Array method: slice & forEach
     historyArray.slice(0, 5).forEach(record => {
         const li = document.createElement('li');
         li.textContent = formatRecord(record);
@@ -76,10 +87,20 @@ function renderHistory(historyArray, container) {
     });
 }
 
-// DOM Event Listeners
+// Event Listeners
 document.addEventListener('DOMContentLoaded', () => {
     const form = document.getElementById('battery-form');
-    if (!form) return; // Exit if not on the check page
+    
+    // Load history on ALL pages that have the history container
+    const historyList = document.getElementById('history-list');
+    let history = loadHistory();
+    
+    if (historyList) {
+        renderHistory(history, historyList);
+    }
+
+    // Only run form logic if on the check page
+    if (!form) return; 
 
     const healthInput = document.getElementById('health');
     const ageInput = document.getElementById('age');
@@ -87,11 +108,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const ageError = document.getElementById('age-error');
     const resultSection = document.getElementById('result-section');
     const adviceOutput = document.getElementById('advice-output');
-    const historyList = document.getElementById('history-list');
     const clearBtn = document.getElementById('clear-history');
-
-    let history = loadHistory();
-    renderHistory(history, historyList);
 
     form.addEventListener('submit', (e) => {
         e.preventDefault();
@@ -103,12 +120,13 @@ document.addEventListener('DOMContentLoaded', () => {
         const health = parseFloat(healthInput.value);
         const age = parseFloat(ageInput.value);
 
+        // Conditional Validation
         if (isNaN(health) || health < 1 || health > 100) {
-            healthError.textContent = 'Please enter a number between 1 and 100.';
+            healthError.textContent = 'Please enter a valid number between 1 and 100.';
             valid = false;
         }
         if (isNaN(age) || age < 0 || age > 15) {
-            ageError.textContent = 'Please enter a number between 0 and 15.';
+            ageError.textContent = 'Please enter a valid age between 0 and 15.';
             valid = false;
         }
 
@@ -116,6 +134,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
         const advice = getAdvice(health, age);
 
+        // Show result with DOM modification
         resultSection.classList.remove('hidden');
         adviceOutput.textContent = advice;
 
@@ -126,7 +145,7 @@ document.addEventListener('DOMContentLoaded', () => {
             timestamp: new Date().toISOString()
         };
 
-        // Array method: unshift (add to beginning) & pop (remove last)
+        // Array methods: unshift & pop
         history.unshift(record);
         if (history.length > 10) history.pop(); 
         
@@ -136,11 +155,13 @@ document.addEventListener('DOMContentLoaded', () => {
         form.reset();
     });
 
-    clearBtn.addEventListener('click', () => {
-        history = [];
-        saveHistory(history);
-        renderHistory(history, historyList);
-        resultSection.classList.add('hidden');
-        adviceOutput.textContent = '';
-    });
+    if (clearBtn) {
+        clearBtn.addEventListener('click', () => {
+            history = [];
+            saveHistory(history);
+            renderHistory(history, historyList);
+            resultSection.classList.add('hidden');
+            adviceOutput.textContent = '';
+        });
+    }
 });
